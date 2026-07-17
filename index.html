@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Base de dados do ENARE 2026/2027 - Resultado Preliminar de Homologação de Inscrições - Residência Médica Acesso Direto">
+    <title>ENARE 2026/2027 - Inscritos Residência Médica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e1a;
+            --bg-secondary: #111827;
+            --bg-card: #1a2235;
+            --bg-card-hover: #1f2a40;
+            --bg-input: #151d2e;
+            --border-color: #2a3550;
+            --border-focus: #3b82f6;
+            --text-primary: #e8ecf4;
+            --text-secondary: #8892a8;
+            --text-muted: #5a6478;
+            --accent-blue: #3b82f6;
+            --accent-blue-glow: rgba(59, 130, 246, 0.25);
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --gradient-primary: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --gradient-header: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 14px rgba(0,0,0,0.4);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.5);
+            --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.25s ease;
+            --transition-slow: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse 800px 600px at 20% 10%, rgba(59, 130, 246, 0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 600px 500px at 80% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 400px at 50% 50%, rgba(6, 182, 212, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========= HEADER ========= */
+        .header {
+            padding: 40px 0 32px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        .header-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .header h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            background: linear-gradient(135deg, #e8ecf4 0%, #93a3c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            animation: fadeInDown 0.6s ease 0.1s both;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 400;
+            animation: fadeInDown 0.6s ease 0.2s both;
+        }
+
+        /* ========= STATS CARDS ========= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 32px 0 28px;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all var(--transition-normal);
+            cursor: default;
+        }
+
+        .stat-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.blue { background: rgba(59, 130, 246, 0.15); color: var(--accent-blue); }
+        .stat-icon.purple { background: rgba(139, 92, 246, 0.15); color: var(--accent-purple); }
+        .stat-icon.cyan { background: rgba(6, 182, 212, 0.15); color: var(--accent-cyan); }
+        .stat-icon.emerald { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); }
+
+        .stat-icon svg { width: 22px; height: 22px; }
+
+        .stat-info h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .stat-info p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* ========= SEARCH & FILTERS ========= */
+        .controls-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .search-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-wrapper svg {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+            pointer-events: none;
+        }
+
+        .search-wrapper:focus-within svg {
+            color: var(--accent-blue);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: all var(--transition-fast);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px var(--accent-blue-glow);
+        }
+
+        .search-inscricao {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 40px 12px 16px;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%235a6478' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6l3.5 4 3.5-4z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            transition: all var(--transition-fast);
+        }
+
+        .filter-select:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px var(--accent-blue-glow);
+        }
+
+        .btn-clear {
+            padding: 12px 20px;
+            background: transparent;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-clear:hover {
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+            background: rgba(244, 63, 94, 0.08);
+        }
+
+        .btn-clear svg { width: 14px; height: 14px; }
+
+        .results-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 8px;
+            animation: fadeInUp 0.6s ease 0.5s both;
+        }
+
+        .results-count {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .results-count strong {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        .pagination-info {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ========= TABLE ========= */
+        .table-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease 0.5s both;
+            box-shadow: var(--shadow-md);
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        thead th {
+            background: linear-gradient(180deg, #1a2540 0%, #162035 100%);
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border-color);
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            transition: color var(--transition-fast);
+        }
+
+        thead th:hover {
+            color: var(--accent-blue);
+        }
+
+        thead th .sort-icon {
+            display: inline-block;
+            margin-left: 6px;
+            opacity: 0.4;
+            transition: opacity var(--transition-fast);
+        }
+
+        thead th.sorted .sort-icon {
+            opacity: 1;
+            color: var(--accent-blue);
+        }
+
+        tbody tr {
+            transition: background var(--transition-fast);
+            border-bottom: 1px solid rgba(42, 53, 80, 0.5);
+        }
+
+        tbody tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody td {
+            padding: 14px 20px;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        tbody td:nth-child(1) {
+            font-family: 'Inter', monospace;
+            font-weight: 600;
+            color: var(--accent-cyan);
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        tbody td:nth-child(2) {
+            font-weight: 500;
+            min-width: 280px;
+        }
+
+        tbody td:nth-child(3) {
+            color: var(--text-secondary);
+        }
+
+        .especialidade-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .tag-clinica { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
+        .tag-cirurgia { background: rgba(244, 63, 94, 0.12); color: #fb7185; }
+        .tag-ginecologia { background: rgba(236, 72, 153, 0.12); color: #f472b6; }
+        .tag-familia { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+        .tag-pediatria { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
+        .tag-anestesiologia { background: rgba(139, 92, 246, 0.12); color: #a78bfa; }
+        .tag-psiquiatria { background: rgba(99, 102, 241, 0.12); color: #818cf8; }
+        .tag-ortopedia { background: rgba(249, 115, 22, 0.12); color: #fb923c; }
+        .tag-default { background: rgba(107, 114, 128, 0.15); color: #9ca3af; }
+
+        /* highlight match */
+        mark {
+            background: rgba(245, 158, 11, 0.3);
+            color: var(--text-primary);
+            border-radius: 2px;
+            padding: 0 2px;
+        }
+
+        /* ========= PAGINATION ========= */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 24px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            min-width: 40px;
+            height: 40px;
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .page-btn:hover:not(:disabled):not(.active) {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .page-btn.active {
+            background: var(--gradient-primary);
+            border-color: transparent;
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .page-btn svg { width: 16px; height: 16px; }
+
+        .page-ellipsis {
+            color: var(--text-muted);
+            padding: 0 4px;
+            font-size: 14px;
+        }
+
+        /* ========= EMPTY STATE ========= */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* ========= LOADING ========= */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        .loading-text {
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .loading-subtext {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        /* ========= CONCORRENCIA SECTION ========= */
+        .concorrencia-section {
+            margin-top: 40px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease 0.6s both;
+        }
+
+        .concorrencia-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .concorrencia-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .concorrencia-header h2 svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent-amber);
+        }
+
+        .concorrencia-header p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .concorrencia-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .conc-summary-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            text-align: center;
+            transition: all var(--transition-normal);
+        }
+
+        .conc-summary-card:hover {
+            border-color: var(--accent-amber);
+            transform: translateY(-2px);
+        }
+
+        .conc-summary-card h4 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .conc-summary-card p {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .conc-summary-card.total-vagas h4 { color: var(--accent-emerald); }
+        .conc-summary-card.media-conc h4 { color: var(--accent-amber); }
+        .conc-summary-card.maior-conc h4 { color: var(--accent-rose); }
+        .conc-summary-card.menor-conc h4 { color: var(--accent-cyan); }
+
+        .concorrencia-table-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .conc-sort-buttons {
+            display: flex;
+            gap: 8px;
+            padding: 16px 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .conc-sort-btn {
+            padding: 6px 14px;
+            background: var(--bg-input);
+            border: 1.5px solid var(--border-color);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .conc-sort-btn:hover, .conc-sort-btn.active {
+            border-color: var(--accent-amber);
+            color: var(--accent-amber);
+            background: rgba(245, 158, 11, 0.08);
+        }
+
+        .conc-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .conc-table thead th {
+            background: linear-gradient(180deg, #1a2540 0%, #162035 100%);
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-secondary);
+            border-bottom: 2px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        .conc-table tbody tr {
+            transition: background var(--transition-fast);
+            border-bottom: 1px solid rgba(42, 53, 80, 0.5);
+        }
+
+        .conc-table tbody tr:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .conc-table tbody td {
+            padding: 12px 20px;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .conc-bar-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .conc-bar-wrapper {
+            flex: 1;
+            height: 8px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 4px;
+            overflow: hidden;
+            min-width: 80px;
+        }
+
+        .conc-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .conc-value {
+            font-weight: 700;
+            font-size: 15px;
+            min-width: 55px;
+            text-align: right;
+        }
+
+        .conc-level {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .conc-level.alta { background: rgba(244, 63, 94, 0.12); color: #fb7185; }
+        .conc-level.media { background: rgba(245, 158, 11, 0.12); color: #fbbf24; }
+        .conc-level.baixa { background: rgba(16, 185, 129, 0.12); color: #34d399; }
+
+        .conc-bar.alta { background: linear-gradient(90deg, #f43f5e, #e11d48); }
+        .conc-bar.media { background: linear-gradient(90deg, #f59e0b, #d97706); }
+        .conc-bar.baixa { background: linear-gradient(90deg, #10b981, #059669); }
+
+        .conc-esp-name {
+            font-weight: 500;
+            min-width: 200px;
+        }
+
+        .conc-number {
+            font-family: 'Inter', monospace;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .fonte-dados {
+            padding: 12px 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .fonte-dados a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        .fonte-dados a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .concorrencia-summary { grid-template-columns: repeat(2, 1fr); }
+            .conc-table thead th, .conc-table tbody td { padding: 10px 12px; font-size: 12px; }
+            .conc-esp-name { min-width: 140px; }
+            .conc-bar-wrapper { min-width: 50px; }
+        }
+
+        /* ========= FOOTER ========= */
+        .footer {
+            text-align: center;
+            padding: 32px 0 40px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        /* ========= SCROLL TO TOP ========= */
+        .scroll-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all var(--transition-normal);
+            z-index: 100;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .scroll-top svg { width: 20px; height: 20px; }
+
+        /* ========= ANIMATIONS ========= */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ========= RESPONSIVE ========= */
+        @media (max-width: 768px) {
+            .app-container { padding: 0 12px; }
+            .header { padding: 24px 0 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .stat-card { padding: 14px 16px; gap: 12px; }
+            .stat-info h3 { font-size: 20px; }
+            .controls-panel { padding: 16px; }
+            .search-row { flex-direction: column; }
+            .search-inscricao { width: 100%; }
+            .filter-row { flex-direction: column; }
+            .filter-select { min-width: 100%; }
+            thead th { padding: 12px 14px; font-size: 10px; }
+            tbody td { padding: 10px 14px; font-size: 13px; }
+            tbody td:nth-child(2) { min-width: 200px; }
+            .pagination { gap: 4px; }
+            .page-btn { min-width: 36px; height: 36px; font-size: 13px; }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+        <div class="loading-text">Carregando base de dados...</div>
+        <div class="loading-subtext">89.932 candidatos</div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                EDITAL Nº 02/2026
+            </div>
+            <h1>ENARE 2026/2027</h1>
+            <p>Resultado Preliminar de Homologação de Inscrições — Residência Médica (Acesso Direto)</p>
+        </header>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalCandidatos">—</h3>
+                    <p>Total de Candidatos</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalEspecialidades">—</h3>
+                    <p>Especialidades</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon cyan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="filteredCount">—</h3>
+                    <p>Resultados Filtrados</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon emerald">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+                </div>
+                <div class="stat-info">
+                    <h3 id="topEspecialidade">—</h3>
+                    <p>Especialidade Mais Concorrida</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-panel">
+            <div class="search-row">
+                <div class="search-wrapper" style="flex:2">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    <input type="text" id="searchName" class="search-input" placeholder="Pesquisar por nome do candidato..." autocomplete="off">
+                </div>
+                <div class="search-wrapper search-inscricao">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <input type="text" id="searchInscricao" class="search-input" placeholder="Nº de inscrição..." autocomplete="off">
+                </div>
+            </div>
+            <div class="filter-row">
+                <select id="filterEspecialidade" class="filter-select">
+                    <option value="">Todas as Especialidades</option>
+                </select>
+                <button id="btnClear" class="btn-clear" onclick="clearFilters()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    Limpar Filtros
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Info -->
+        <div class="results-info">
+            <div class="results-count" id="resultsText">Carregando...</div>
+            <div class="pagination-info" id="paginationInfo"></div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-container">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th onclick="sortBy('inscricao')" id="th-inscricao">
+                                Inscrição <span class="sort-icon">↕</span>
+                            </th>
+                            <th onclick="sortBy('nome')" id="th-nome" class="sorted">
+                                Nome <span class="sort-icon">↑</span>
+                            </th>
+                            <th onclick="sortBy('programa')" id="th-programa">
+                                Programa <span class="sort-icon">↕</span>
+                            </th>
+                            <th onclick="sortBy('especialidade')" id="th-especialidade">
+                                Especialidade <span class="sort-icon">↕</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="empty-state" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                <h3>Nenhum candidato encontrado</h3>
+                <p>Tente ajustar os termos de pesquisa ou filtros.</p>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+        <!-- Concorrencia Section -->
+        <section class="concorrencia-section" id="concorrenciaSection">
+            <div class="concorrencia-header">
+                <div>
+                    <h2>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+                        Concorrência por Especialidade
+                    </h2>
+                    <p>Candidatos por vaga — dados de vagas via <a href="https://enare2026.conhecimento.fgv.br/vagas/" target="_blank" style="color:var(--accent-blue);">enare2026.conhecimento.fgv.br/vagas</a></p>
+                </div>
+            </div>
+
+            <div class="concorrencia-summary">
+                <div class="conc-summary-card total-vagas">
+                    <h4 id="concTotalVagas">—</h4>
+                    <p>Total de Vagas</p>
+                </div>
+                <div class="conc-summary-card media-conc">
+                    <h4 id="concMediaGeral">—</h4>
+                    <p>Média Geral (Cand/Vaga)</p>
+                </div>
+                <div class="conc-summary-card maior-conc">
+                    <h4 id="concMaiorEsp">—</h4>
+                    <p>Mais Concorrida</p>
+                </div>
+                <div class="conc-summary-card menor-conc">
+                    <h4 id="concMenorEsp">—</h4>
+                    <p>Menos Concorrida</p>
+                </div>
+            </div>
+
+            <div class="concorrencia-table-container">
+                <div class="conc-sort-buttons">
+                    <button class="conc-sort-btn active" onclick="sortConcorrencia('concorrencia')">🔥 Mais Concorridas</button>
+                    <button class="conc-sort-btn" onclick="sortConcorrencia('candidatos')">👥 Mais Candidatos</button>
+                    <button class="conc-sort-btn" onclick="sortConcorrencia('vagas')">🏥 Mais Vagas</button>
+                    <button class="conc-sort-btn" onclick="sortConcorrencia('nome')">🔤 Alfabética</button>
+                </div>
+                <div class="table-scroll">
+                    <table class="conc-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Especialidade</th>
+                                <th style="text-align:right;">Candidatos</th>
+                                <th style="text-align:right;">Vagas</th>
+                                <th>Concorrência (Cand/Vaga)</th>
+                                <th>Nível</th>
+                            </tr>
+                        </thead>
+                        <tbody id="concTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="fonte-dados">
+                    📊 Fonte: <a href="https://enare2026.conhecimento.fgv.br/vagas/" target="_blank">Mapa de Vagas ENARE 2026</a> — Vagas Acesso Direto (Residência Médica)
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Ministério da Educação — HU Brasil — Hospitais Universitários Federais</p>
+            <p style="margin-top:4px;">ENARE 2026/2027 — Edital Nº 02/2026 — Resultado Preliminar</p>
+        </footer>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script>
+    // ====== GLOBALS ======
+    let allData = [];
+    let filteredData = [];
+    let concorrenciaData = {};
+    let concSortField = 'concorrencia';
+    let currentPage = 1;
+    const PAGE_SIZE = 100;
+    let sortField = 'nome';
+    let sortDir = 1; // 1 = asc, -1 = desc
+    let searchTimeout = null;
+
+    // ====== TAG CLASSIFICATION ======
+    function getTagClass(esp) {
+        const e = esp.toLowerCase();
+        if (e.includes('clínica') || e.includes('cl')) return 'tag-clinica';
+        if (e.includes('cirurgia')) return 'tag-cirurgia';
+        if (e.includes('ginecologia')) return 'tag-ginecologia';
+        if (e.includes('família') || e.includes('fam')) return 'tag-familia';
+        if (e.includes('pediatria')) return 'tag-pediatria';
+        if (e.includes('anestesiologia')) return 'tag-anestesiologia';
+        if (e.includes('psiquiatria')) return 'tag-psiquiatria';
+        if (e.includes('ortopedia')) return 'tag-ortopedia';
+        return 'tag-default';
+    }
+
+    // ====== HIGHLIGHT MATCH ======
+    function highlightText(text, query) {
+        if (!query) return escapeHtml(text);
+        const escaped = escapeHtml(text);
+        const queryEscaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const regex = new RegExp(`(${queryEscaped})`, 'gi');
+        return escaped.replace(regex, '<mark>$1</mark>');
+    }
+
+    function escapeHtml(s) {
+        const div = document.createElement('div');
+        div.appendChild(document.createTextNode(s));
+        return div.innerHTML;
+    }
+
+    // ====== FILTER & SEARCH ======
+    function applyFilters() {
+        const nameQuery = document.getElementById('searchName').value.trim().toLowerCase();
+        const inscQuery = document.getElementById('searchInscricao').value.trim();
+        const espFilter = document.getElementById('filterEspecialidade').value;
+
+        filteredData = allData.filter(row => {
+            if (nameQuery && !row.nome.toLowerCase().includes(nameQuery)) return false;
+            if (inscQuery && !row.inscricao.includes(inscQuery)) return false;
+            if (espFilter && row.especialidade !== espFilter) return false;
+            return true;
+        });
+
+        // Sort
+        filteredData.sort((a, b) => {
+            const va = a[sortField] || '';
+            const vb = b[sortField] || '';
+            return va.localeCompare(vb, 'pt-BR') * sortDir;
+        });
+
+        currentPage = 1;
+        updateStats();
+        renderTable();
+        renderPagination();
+    }
+
+    function clearFilters() {
+        document.getElementById('searchName').value = '';
+        document.getElementById('searchInscricao').value = '';
+        document.getElementById('filterEspecialidade').value = '';
+        applyFilters();
+    }
+
+    // ====== SORTING ======
+    function sortBy(field) {
+        if (sortField === field) {
+            sortDir *= -1;
+        } else {
+            sortField = field;
+            sortDir = 1;
+        }
+
+        // Update header styles
+        document.querySelectorAll('thead th').forEach(th => {
+            th.classList.remove('sorted');
+            th.querySelector('.sort-icon').textContent = '↕';
+        });
+        const activeTh = document.getElementById('th-' + field);
+        activeTh.classList.add('sorted');
+        activeTh.querySelector('.sort-icon').textContent = sortDir === 1 ? '↑' : '↓';
+
+        applyFilters();
+    }
+
+    // ====== RENDER TABLE ======
+    function renderTable() {
+        const tbody = document.getElementById('tableBody');
+        const emptyState = document.getElementById('emptyState');
+        const nameQuery = document.getElementById('searchName').value.trim();
+
+        if (filteredData.length === 0) {
+            tbody.innerHTML = '';
+            emptyState.style.display = 'block';
+            return;
+        }
+
+        emptyState.style.display = 'none';
+
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const end = Math.min(start + PAGE_SIZE, filteredData.length);
+        const pageData = filteredData.slice(start, end);
+
+        const fragment = document.createDocumentFragment();
+        pageData.forEach(row => {
+            const tr = document.createElement('tr');
+            const tagClass = getTagClass(row.especialidade);
+            tr.innerHTML = `
+                <td>${escapeHtml(row.inscricao)}</td>
+                <td>${highlightText(row.nome, nameQuery)}</td>
+                <td>${escapeHtml(row.programa)}</td>
+                <td><span class="especialidade-tag ${tagClass}">${escapeHtml(row.especialidade)}</span></td>
+            `;
+            fragment.appendChild(tr);
+        });
+
+        tbody.innerHTML = '';
+        tbody.appendChild(fragment);
+    }
+
+    // ====== PAGINATION ======
+    function renderPagination() {
+        const totalPages = Math.ceil(filteredData.length / PAGE_SIZE);
+        const container = document.getElementById('pagination');
+        const infoEl = document.getElementById('paginationInfo');
+
+        if (totalPages <= 1) {
+            container.innerHTML = '';
+            infoEl.textContent = '';
+            return;
+        }
+
+        const start = (currentPage - 1) * PAGE_SIZE + 1;
+        const end = Math.min(currentPage * PAGE_SIZE, filteredData.length);
+        infoEl.textContent = `Exibindo ${start.toLocaleString('pt-BR')}–${end.toLocaleString('pt-BR')} de ${filteredData.length.toLocaleString('pt-BR')}`;
+
+        let html = '';
+
+        // Prev button
+        html += `<button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>`;
+
+        // Page numbers
+        const pages = getPageNumbers(currentPage, totalPages);
+        pages.forEach(p => {
+            if (p === '...') {
+                html += `<span class="page-ellipsis">…</span>`;
+            } else {
+                html += `<button class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>`;
+            }
+        });
+
+        // Next button
+        html += `<button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>`;
+
+        container.innerHTML = html;
+    }
+
+    function getPageNumbers(current, total) {
+        if (total <= 7) return Array.from({length: total}, (_, i) => i + 1);
+        const pages = [];
+        if (current <= 4) {
+            for (let i = 1; i <= 5; i++) pages.push(i);
+            pages.push('...', total);
+        } else if (current >= total - 3) {
+            pages.push(1, '...');
+            for (let i = total - 4; i <= total; i++) pages.push(i);
+        } else {
+            pages.push(1, '...', current - 1, current, current + 1, '...', total);
+        }
+        return pages;
+    }
+
+    function goToPage(page) {
+        const totalPages = Math.ceil(filteredData.length / PAGE_SIZE);
+        if (page < 1 || page > totalPages) return;
+        currentPage = page;
+        renderTable();
+        renderPagination();
+        document.querySelector('.table-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ====== STATS ======
+    function updateStats() {
+        document.getElementById('filteredCount').textContent = filteredData.length.toLocaleString('pt-BR');
+        const resultsText = document.getElementById('resultsText');
+        const nameQuery = document.getElementById('searchName').value.trim();
+        const inscQuery = document.getElementById('searchInscricao').value.trim();
+        const espFilter = document.getElementById('filterEspecialidade').value;
+
+        if (!nameQuery && !inscQuery && !espFilter) {
+            resultsText.innerHTML = `Exibindo <strong>${filteredData.length.toLocaleString('pt-BR')}</strong> candidatos`;
+        } else {
+            resultsText.innerHTML = `<strong>${filteredData.length.toLocaleString('pt-BR')}</strong> candidatos encontrados`;
+        }
+    }
+
+    // ====== SCROLL TO TOP ======
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('scrollTop');
+        if (window.scrollY > 400) {
+            btn.classList.add('visible');
+        } else {
+            btn.classList.remove('visible');
+        }
+    });
+
+    // ====== CONCORRENCIA ======
+    function getConcLevel(ratio) {
+        if (ratio >= 20) return 'alta';
+        if (ratio >= 10) return 'media';
+        return 'baixa';
+    }
+
+    function getConcLabel(level) {
+        if (level === 'alta') return 'Alta';
+        if (level === 'media') return 'Média';
+        return 'Baixa';
+    }
+
+    function renderConcorrencia() {
+        const entries = Object.entries(concorrenciaData).map(([esp, data]) => ({
+            nome: esp,
+            candidatos: data.candidatos,
+            vagas: data.vagas,
+            concorrencia: data.concorrencia
+        }));
+
+        // Sort
+        if (concSortField === 'concorrencia') {
+            entries.sort((a, b) => b.concorrencia - a.concorrencia);
+        } else if (concSortField === 'candidatos') {
+            entries.sort((a, b) => b.candidatos - a.candidatos);
+        } else if (concSortField === 'vagas') {
+            entries.sort((a, b) => b.vagas - a.vagas);
+        } else {
+            entries.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+        }
+
+        const maxRatio = Math.max(...entries.map(e => e.concorrencia));
+        const totalVagas = entries.reduce((s, e) => s + e.vagas, 0);
+        const totalCand = entries.reduce((s, e) => s + e.candidatos, 0);
+        const mediaGeral = totalCand / totalVagas;
+        const maisConc = entries.reduce((a, b) => a.concorrencia > b.concorrencia ? a : b);
+        const menosConc = entries.reduce((a, b) => a.concorrencia < b.concorrencia ? a : b);
+
+        // Summary cards
+        document.getElementById('concTotalVagas').textContent = totalVagas.toLocaleString('pt-BR');
+        document.getElementById('concMediaGeral').textContent = mediaGeral.toFixed(1) + ':1';
+        document.getElementById('concMaiorEsp').textContent = maisConc.nome.split(' ').slice(0, 2).join(' ');
+        document.getElementById('concMenorEsp').textContent = menosConc.nome.split(' ').slice(0, 2).join(' ');
+
+        // Table
+        const tbody = document.getElementById('concTableBody');
+        let html = '';
+        entries.forEach((e, i) => {
+            const level = getConcLevel(e.concorrencia);
+            const barWidth = Math.max(3, (e.concorrencia / maxRatio) * 100);
+            html += `<tr>
+                <td style="color:var(--text-muted);font-weight:600;font-size:12px;">${i + 1}</td>
+                <td class="conc-esp-name">${escapeHtml(e.nome)}</td>
+                <td class="conc-number">${e.candidatos.toLocaleString('pt-BR')}</td>
+                <td class="conc-number">${e.vagas.toLocaleString('pt-BR')}</td>
+                <td>
+                    <div class="conc-bar-cell">
+                        <div class="conc-bar-wrapper">
+                            <div class="conc-bar ${level}" style="width:${barWidth}%;"></div>
+                        </div>
+                        <span class="conc-value" style="color:var(--accent-${level === 'alta' ? 'rose' : level === 'media' ? 'amber' : 'emerald'});">${e.concorrencia.toFixed(1)}:1</span>
+                    </div>
+                </td>
+                <td><span class="conc-level ${level}">${getConcLabel(level)}</span></td>
+            </tr>`;
+        });
+        tbody.innerHTML = html;
+
+        // Update sort buttons
+        document.querySelectorAll('.conc-sort-btn').forEach(btn => btn.classList.remove('active'));
+        event && event.target && event.target.classList.add('active');
+    }
+
+    function sortConcorrencia(field) {
+        concSortField = field;
+        renderConcorrencia();
+    }
+
+    // ====== INIT ======
+    async function init() {
+        try {
+            // Load both data files in parallel
+            const [candidatosResp, concResp] = await Promise.all([
+                fetch('dados_enare.json'),
+                fetch('concorrencia_enare.json')
+            ]);
+            allData = await candidatosResp.json();
+            concorrenciaData = await concResp.json();
+
+            // Populate specialty filter
+            const especialidades = [...new Set(allData.map(r => r.especialidade))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+            const select = document.getElementById('filterEspecialidade');
+            especialidades.forEach(esp => {
+                const count = allData.filter(r => r.especialidade === esp).length;
+                const concInfo = concorrenciaData[esp];
+                const concText = concInfo ? ` — ${concInfo.concorrencia.toFixed(1)}:1` : '';
+                const opt = document.createElement('option');
+                opt.value = esp;
+                opt.textContent = `${esp} (${count.toLocaleString('pt-BR')} cand.${concText})`;
+                select.appendChild(opt);
+            });
+
+            // Stats
+            document.getElementById('totalCandidatos').textContent = allData.length.toLocaleString('pt-BR');
+            document.getElementById('totalEspecialidades').textContent = especialidades.length;
+
+            // Find top specialty by competition ratio
+            const espEntries = Object.entries(concorrenciaData);
+            const topConc = espEntries.sort((a, b) => b[1].concorrencia - a[1].concorrencia)[0];
+            document.getElementById('topEspecialidade').textContent = topConc[0].split(' ').slice(0, 2).join(' ');
+
+            // Initial filter
+            filteredData = [...allData];
+            filteredData.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+            updateStats();
+            renderTable();
+            renderPagination();
+
+            // Render concorrencia section
+            renderConcorrencia();
+
+            // Event listeners
+            document.getElementById('searchName').addEventListener('input', debounceFilter);
+            document.getElementById('searchInscricao').addEventListener('input', debounceFilter);
+            document.getElementById('filterEspecialidade').addEventListener('change', applyFilters);
+
+            // Hide loading
+            setTimeout(() => {
+                document.getElementById('loadingOverlay').classList.add('hidden');
+            }, 500);
+
+        } catch (err) {
+            console.error('Error loading data:', err);
+            document.getElementById('loadingOverlay').innerHTML = `
+                <div style="text-align:center;color:var(--accent-rose);">
+                    <p style="font-size:18px;font-weight:600;">Erro ao carregar dados</p>
+                    <p style="margin-top:8px;color:var(--text-secondary);font-size:14px;">Certifique-se de que o arquivo dados_enare.json está no mesmo diretório.</p>
+                    <p style="margin-top:4px;color:var(--text-muted);font-size:12px;">${err.message}</p>
+                </div>
+            `;
+        }
+    }
+
+    function debounceFilter() {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(applyFilters, 250);
+    }
+
+    // Start
+    document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
