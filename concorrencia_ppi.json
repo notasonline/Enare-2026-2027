@@ -1,0 +1,188 @@
+{
+  "Clínica Médica": {
+    "candidatos": 1026,
+    "vagas": 340,
+    "vagas_total": 1103,
+    "concorrencia": 3.02
+  },
+  "Medicina De Família E Comunidade": {
+    "candidatos": 747,
+    "vagas": 313,
+    "vagas_total": 1006,
+    "concorrencia": 2.39
+  },
+  "Pediatria": {
+    "candidatos": 581,
+    "vagas": 230,
+    "vagas_total": 727,
+    "concorrencia": 2.53
+  },
+  "Ginecologia E Obstetrícia": {
+    "candidatos": 910,
+    "vagas": 180,
+    "vagas_total": 556,
+    "concorrencia": 5.06
+  },
+  "Cirurgia Geral": {
+    "candidatos": 1229,
+    "vagas": 161,
+    "vagas_total": 487,
+    "concorrencia": 7.63
+  },
+  "Anestesiologia": {
+    "candidatos": 852,
+    "vagas": 121,
+    "vagas_total": 365,
+    "concorrencia": 7.04
+  },
+  "Ortopedia E Traumatologia": {
+    "candidatos": 679,
+    "vagas": 95,
+    "vagas_total": 303,
+    "concorrencia": 7.15
+  },
+  "Psiquiatria": {
+    "candidatos": 740,
+    "vagas": 85,
+    "vagas_total": 260,
+    "concorrencia": 8.71
+  },
+  "Medicina Intensiva": {
+    "candidatos": 67,
+    "vagas": 82,
+    "vagas_total": 220,
+    "concorrencia": 0.82
+  },
+  "Radiologia E Diagnóstico Por Imagem": {
+    "candidatos": 356,
+    "vagas": 59,
+    "vagas_total": 179,
+    "concorrencia": 6.03
+  },
+  "Oftalmologia": {
+    "candidatos": 312,
+    "vagas": 45,
+    "vagas_total": 133,
+    "concorrencia": 6.93
+  },
+  "Dermatologia": {
+    "candidatos": 316,
+    "vagas": 39,
+    "vagas_total": 108,
+    "concorrencia": 8.1
+  },
+  "Medicina De Emergência": {
+    "candidatos": 25,
+    "vagas": 39,
+    "vagas_total": 119,
+    "concorrencia": 0.64
+  },
+  "Infectologia": {
+    "candidatos": 44,
+    "vagas": 36,
+    "vagas_total": 103,
+    "concorrencia": 1.22
+  },
+  "Neurologia": {
+    "candidatos": 236,
+    "vagas": 36,
+    "vagas_total": 103,
+    "concorrencia": 6.56
+  },
+  "Otorrinolaringologia": {
+    "candidatos": 281,
+    "vagas": 26,
+    "vagas_total": 68,
+    "concorrencia": 10.81
+  },
+  "Patologia": {
+    "candidatos": 50,
+    "vagas": 22,
+    "vagas_total": 58,
+    "concorrencia": 2.27
+  },
+  "Neurocirurgia": {
+    "candidatos": 129,
+    "vagas": 7,
+    "vagas_total": 36,
+    "concorrencia": 18.43
+  },
+  "Radioterapia": {
+    "candidatos": 10,
+    "vagas": 6,
+    "vagas_total": 25,
+    "concorrencia": 1.67
+  },
+  "Genética Médica": {
+    "candidatos": 7,
+    "vagas": 6,
+    "vagas_total": 13,
+    "concorrencia": 1.17
+  },
+  "Cirurgia Cardiovascular": {
+    "candidatos": 30,
+    "vagas": 5,
+    "vagas_total": 16,
+    "concorrencia": 6.0
+  },
+  "Medicina Física E Reabilitação": {
+    "candidatos": 7,
+    "vagas": 3,
+    "vagas_total": 8,
+    "concorrencia": 2.33
+  },
+  "Medicina Nuclear": {
+    "candidatos": 2,
+    "vagas": 3,
+    "vagas_total": 8,
+    "concorrencia": 0.67
+  },
+  "Medicina Do Trabalho": {
+    "candidatos": 18,
+    "vagas": 3,
+    "vagas_total": 8,
+    "concorrencia": 6.0
+  },
+  "Acupuntura": {
+    "candidatos": 0,
+    "vagas": 2,
+    "vagas_total": 6,
+    "concorrencia": 0.0
+  },
+  "Medicina Esportiva": {
+    "candidatos": 19,
+    "vagas": 2,
+    "vagas_total": 4,
+    "concorrencia": 9.5
+  },
+  "Patologia Clínica/Medicina Laboratorial": {
+    "candidatos": 1,
+    "vagas": 1,
+    "vagas_total": 3,
+    "concorrencia": 1.0
+  },
+  "Homeopatia": {
+    "candidatos": 2,
+    "vagas": 1,
+    "vagas_total": 2,
+    "concorrencia": 2.0
+  },
+  "Medicina Preventiva E Social": {
+    "candidatos": 1,
+    "vagas": 1,
+    "vagas_total": 2,
+    "concorrencia": 1.0
+  },
+  "Medicina Do Tráfego": {
+    "candidatos": 0,
+    "vagas": 1,
+    "vagas_total": 2,
+    "concorrencia": 0.0
+  },
+  "Medicina Legal E Perícias Médicas": {
+    "candidatos": 7,
+    "vagas": 1,
+    "vagas_total": 3,
+    "concorrencia": 7.0
+  }
+}

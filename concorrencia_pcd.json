@@ -1,0 +1,110 @@
+{
+  "Clínica Médica": {
+    "candidatos": 210,
+    "vagas": 112,
+    "vagas_total": 1103,
+    "concorrencia": 1.88
+  },
+  "Medicina De Família E Comunidade": {
+    "candidatos": 209,
+    "vagas": 99,
+    "vagas_total": 1006,
+    "concorrencia": 2.11
+  },
+  "Pediatria": {
+    "candidatos": 166,
+    "vagas": 76,
+    "vagas_total": 727,
+    "concorrencia": 2.18
+  },
+  "Ginecologia E Obstetrícia": {
+    "candidatos": 162,
+    "vagas": 55,
+    "vagas_total": 556,
+    "concorrencia": 2.95
+  },
+  "Cirurgia Geral": {
+    "candidatos": 168,
+    "vagas": 34,
+    "vagas_total": 487,
+    "concorrencia": 4.94
+  },
+  "Anestesiologia": {
+    "candidatos": 209,
+    "vagas": 27,
+    "vagas_total": 365,
+    "concorrencia": 7.74
+  },
+  "Psiquiatria": {
+    "candidatos": 329,
+    "vagas": 18,
+    "vagas_total": 260,
+    "concorrencia": 18.28
+  },
+  "Ortopedia E Traumatologia": {
+    "candidatos": 100,
+    "vagas": 17,
+    "vagas_total": 303,
+    "concorrencia": 5.88
+  },
+  "Medicina De Emergência": {
+    "candidatos": 6,
+    "vagas": 11,
+    "vagas_total": 119,
+    "concorrencia": 0.55
+  },
+  "Radiologia E Diagnóstico Por Imagem": {
+    "candidatos": 120,
+    "vagas": 10,
+    "vagas_total": 179,
+    "concorrencia": 12.0
+  },
+  "Oftalmologia": {
+    "candidatos": 75,
+    "vagas": 7,
+    "vagas_total": 133,
+    "concorrencia": 10.71
+  },
+  "Medicina Intensiva": {
+    "candidatos": 12,
+    "vagas": 6,
+    "vagas_total": 220,
+    "concorrencia": 2.0
+  },
+  "Infectologia": {
+    "candidatos": 6,
+    "vagas": 6,
+    "vagas_total": 103,
+    "concorrencia": 1.0
+  },
+  "Neurologia": {
+    "candidatos": 79,
+    "vagas": 6,
+    "vagas_total": 103,
+    "concorrencia": 13.17
+  },
+  "Dermatologia": {
+    "candidatos": 61,
+    "vagas": 3,
+    "vagas_total": 108,
+    "concorrencia": 20.33
+  },
+  "Neurocirurgia": {
+    "candidatos": 17,
+    "vagas": 1,
+    "vagas_total": 36,
+    "concorrencia": 17.0
+  },
+  "Radioterapia": {
+    "candidatos": 3,
+    "vagas": 1,
+    "vagas_total": 25,
+    "concorrencia": 3.0
+  },
+  "Patologia": {
+    "candidatos": 14,
+    "vagas": 1,
+    "vagas_total": 58,
+    "concorrencia": 14.0
+  }
+}
